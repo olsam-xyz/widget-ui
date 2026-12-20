@@ -735,7 +735,7 @@ Layout
 Match the supplied layout on a #2D2D32 rounded rectangle, drawn on a 720 × 754 design-unit base scaled once by k = min(width ÷ 720, height ÷ 754), full bleed, using the system widget container shape. Follow Apple's widget guidelines: no text may render below 11 pt on the device.
 
 - Background: STYLE.background fills the widget. Over it lies the world's land, centred on the home city, as white at 4.5% opacity; the sea stays the plain background, so the map takes on whatever background colour is chosen. Build the land as a mask from a map with land and water only, no labels, roads or borders (for example a MapKit snapshot reduced to its land shapes, or bundled land outlines), bind it as ctx.landMask, and draw it at 1120 units square from (-255, -330). If no map is available, keep the plain background. Under the ruler sits a soft ellipse in STYLE.background at 80% opacity, blurred, to calm the land behind the numbers.
-- Header: one row centred horizontally, its bottom edge on y = 132. Home time in SF Pro Medium at 88 units, white, tracking -2%, followed 7 units later by AM/PM in SF Pro Regular at 40, white at 32% opacity. 87 units to the right, the city, an 8-unit white dot at 10% opacity and the zone abbreviation, 12 units apart, in SF Pro Regular at 40, white at 32% opacity. Align all of them on their baselines.
+- Header: one row centred horizontally, its vertical centre at y = 101. Home time in SF Pro Medium at 88 units, white, tracking -2%, followed 7 units later by AM/PM in SF Pro Regular at 40, white at 32% opacity. 87 units to the right, the city, an 8-unit white dot at 10% opacity and the zone abbreviation, 12 units apart, in SF Pro Regular at 40, white at 32% opacity. Vertically centre all labels and the dot with the home time.
 - Card: 592 × 358 units at (64.5, 192), corner radius 60, white at 20% fill with a 1-unit white stroke at 20% inside, 40-unit padding. Three rows, 70 units tall, 34 units apart. Text follows Apple's widget text styles on a Large widget (about 0.47 pt per unit): name and time at Headline (17 pt), city and zone at Footnote (13 pt). Left: the name in SF Pro Regular at 36, white, and 6 units below it the city in SF Pro Regular at 28, white at 50% opacity. Right-aligned: a 28-unit day-phase icon, 8 units, then the local time with AM/PM in SF Pro Regular at 36, white; under it, at the row's bottom, the zone abbreviation in SF Pro Regular at 28, white at 50% opacity. Truncate long names and cities with an ellipsis before they reach the time.
 - Ruler: 25 ticks, 4 units wide with 2-unit corners, centred on a 586-unit row from x = 76.6, vertically centred on y = 626. Every 6th tick (0, 6, noon, 18, 24) is white and 43 units tall; ticks 3, 9, 15 and 21 are 31 tall; the rest 23 tall; all non-major ticks white at 20%. Below, labels 0, 6, noon, 6, 0 in JetBrains Mono Medium at 32 (system monospaced if unavailable), white at 50%, tracking -2%, tops at y = 668, centred under their ticks, the outer zeros aligned to the row's edges.
 - Needle: a 4 × 57 #FF2D55 bar with 2-unit corners and a 3-unit white outline drawn outside it, its top at y = 598, centred on the home time; behind it the same bar blurred 12.5 units, and a 2-unit #FF2D55 line at 20% running from the needle's top to the widget's bottom edge.
@@ -789,10 +789,10 @@ function render(ctx){
   const rowW=timeW+7+periodW+87+cityW+12+8+12+abbrW;
   let x=(W-rowW)/2;
   text(home.time,x,70,88,"medium",{tracking:-.02*88*k,capTrim:true}); x+=timeW+7;
-  text(home.period,x,104,40,"regular",{opacity:.32,capTrim:true}); x+=periodW+87;
-  text(HOME.city,x,104,40,"regular",{opacity:.32,capTrim:true}); x+=cityW+12;
-  L.push(Circle({width:8*k,height:8*k,fill:"#FFFFFF1A",...at(x,114)})); x+=20;
-  text(home.abbr,x,104,40,"regular",{opacity:.32,capTrim:true});
+  text(home.period,x,87,40,"regular",{opacity:.32,capTrim:true}); x+=periodW+87;
+  text(HOME.city,x,87,40,"regular",{opacity:.32,capTrim:true}); x+=cityW+12;
+  L.push(Circle({width:8*k,height:8*k,fill:"#FFFFFF1A",...at(x,97)})); x+=20;
+  text(home.abbr,x,87,40,"regular",{opacity:.32,capTrim:true});
 
   // Card
   const cx=64.5, cy=192;
